@@ -11,6 +11,7 @@
 import csv
 
 import config
+과목_표기 = {"English": "영어", "Math": "수학", "Programming": "프로그래밍"}
 
 def 읽기(경로):
     """CSV 파일을 읽어 사전 목록으로 돌려준다."""
@@ -27,6 +28,9 @@ def 정제(행들, 설정):
 
     for 행 in 행들:
         분류 = 행[설정["분류열"]]
+
+        분류 = 분류.replace(" ", "")
+        분류 = 과목_표기.get(분류, 분류)  
         원값 = 행[설정["수치열"]]
 
         if 원값 is None or 원값.strip() == "":
