@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """main.py 의 정제() 가 고친 것을 지키는 테스트."""
+import csv
+
 import pytest
 
 import config
-from main import 읽기, 정제
+from main import 내보내기, 읽기, 정제
 
 설정 = config.설정()
 
@@ -48,3 +50,13 @@ def test_실제_데이터는_102행에서_98행이_남고_과목은_네_가지�
     남김, 버림 = 정제(읽기(설정["파일"]), 설정)
     assert len(남김) == 98
     assert {분류 for _, 분류, _ in 남김} == {"영어", "수학", "프로그래밍", "물리"}
+
+
+def test_내보낸_CSV는_제목줄과_분류별_한_줄을_가진다(tmp_path):
+    경로 = tmp_path / "out.csv"
+    내보내기({"수학": 90, "영어": 30}, {"수학": 2, "영어": 1}, {"수학": 60, "영어": 30}, 경로)
+    with open(경로, encoding="utf-8-sig", newline="") as f:
+        줄들 = list(csv.reader(f))
+    assert 줄들[0] == ["분류", "합계", "건수", "최댓값"]
+    assert 줄들[1] == ["수학", "90", "2", "60"]
+    assert len(줄들) == 3

@@ -68,6 +68,14 @@ def 표_찍기(제목, 묶음, 단위):
     print(제목)
     for 분류 in sorted(묶음, key=lambda k: -묶음[k]):
         print("  %-12s %10s %s" % (분류, format(묶음[분류], ","), 단위))
+        
+def 내보내기(합계, 건수, 최대, 경로):
+    """분류별 합계 · 건수 · 최댓값을 CSV 파일로 저장한다."""
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["분류", "합계", "건수", "최댓값"])
+        for 분류 in sorted(합계, key=lambda k: -합계[k]):
+            쓰기.writerow([분류, 합계[분류], 건수[분류], 최대[분류]])
 
 
 def 분석하고_출력하기(남김, 설정):
@@ -81,6 +89,9 @@ def 분석하고_출력하기(남김, 설정):
     표_찍기("[분류별 합계]", 합계, 단위)
     표_찍기("[분류별 건수]", 건수, "건")
     표_찍기("[분류별 최댓값]", 최대, 단위)
+    내보내기(합계, 건수, 최대, "summary.csv")
+    print()
+    print("표를 summary.csv 파일로 저장했습니다")
 
     print()
     if len(남김) > 0:
